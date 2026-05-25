@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAKKZZ STORE - Blox Fruit Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0F1419',
+                        primary: '#165DFF',
+                        secondary: '#0094FF',
+                        success: '#00C853',
+                        hijau: '#22C55E',
+                        biru: '#0094FF',
+                        hijauMuda: '#10B981',
+                        abu: '#1E293B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .glass { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        }
+    </style>
+</head>
+<body class="bg-[#0F1419] text-white font-sans min-h-screen">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-[#1E293B]/80 backdrop-blur-md border-b border-white/10 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-[#0094FF] to-[#22C55E] flex items-center justify-center shadow-lg">
+                    <i class="fa fa-gamepad text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white leading-tight">YAKKZZ STORE</h1>
+                    <p class="text-xs text-green-400 flex items-center gap-1">
+                        <span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span> Online
+                    </p>
+                </div>
+            </div>
+            <div class="hidden md:flex gap-4 items-center">
+                <a href="#keranjang" class="relative text-white hover:text-[#22C55E] transition-colors">
+                    <i class="fa fa-shopping-cart text-xl"></i>
+                    <span id="jumlahKeranjang" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                </a>
+                <a href="#cekpesanan" class="text-white hover:text-[#0094FF] transition-colors">
+                    <i class="fa fa-search text-xl"></i>
+                </a>
+                <a href="#" class="text-white hover:text-gray-300 transition-colors">
+                    <i class="fa fa-cog text-xl"></i>
+                </a>
+            </div>
+            <button class="md:hidden text-white text-xl" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 bg-black/90 backdrop-blur-lg transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden" id="mobileMenu">
+        <div class="p-6 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-bold">Menu</h3>
+                <button id="closeMenu" class="text-xl"><i class="fa fa-times"></i></button>
+            </div>
+            <div class="flex flex-col gap-4 text-lg">
+                <a href="#layanan" class="py-2 border-b border-gray-700 hover:text-[#0094FF]">📋 Daftar Layanan</a>
+                <a href="https://whatsapp.com/channel/0029VbAVjDXHgZWVGTVHH30r" target="_blank" class="py-2 border-b border-gray-700 text-[#22C55E] hover:text-green-400 flex items-center gap-2">
+                    <i class="fa fa-whatsapp"></i> Lihat Testimoni
+                </a>
+                <a href="#keranjang" class="py-2 border-b border-gray-700 hover:text-[#22C55E] flex items-center gap-2">
+                    <i class="fa fa-shopping-cart"></i> Keranjang <span id="jumlahKeranjangHP" class="bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+                <a href="#cekpesanan" class="py-2 border-b border-gray-700 hover:text-[#0094FF] flex items-center gap-2">
+                    <i class="fa fa-search"></i> Cek Pesanan
+                </a>
+                <a href="#format" class="py-2 border-b border-gray-700 hover:text-purple-400 flex items-center gap-2">
+                    <i class="fa fa-file-text"></i> Format Pesanan
+                </a>
+                <a href="#pembayaran" class="py-2 border-b border-gray-700 hover:text-yellow-400 flex items-center gap-2">
+                    <i class="fa fa-money"></i> Pembayaran
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="px-4 py-10 text-center">
+        <div class="container mx-auto max-w-3xl">
+            <h2 class="text-[clamp(1.8rem,5vw,2.8rem)] font-extrabold text-white leading-tight mb-3">
+                Buy Roblox Items<br>
+                <span class="text-[#0094FF]">Fast, Easy & Safe with</span><br>
+                <span class="text-[#22C55E]">YAKKZZ STORE!</span>
+            </h2>
+            <p class="text-gray-300 mb-8 max-w-xl mx-auto">
+                YakkzzStore adalah toko joki dan kebutuhan game Roblox paling Fast, aman, dan instan. Masuk sekarang dan pilih paket item impian kamu!
+            </p>
+
+            <!-- Banner Gaya Contoh -->
+            <div class="bg-gradient-to-r from-[#0A2463] to-[#3E92CC] rounded-xl p-4 mb-8 shadow-2xl border border-blue-500/30">
+                <div class="relative">
+                    <h3 class="text-4xl font-black text-white tracking-wider mb-2">YAKKZZ STORE</h3>
+                    <p class="text-blue-200 mb-4">JOKI BF • JUAL FRUIT • JUAL AKUN • DLL</p>
+                    <div class="text-sm text-blue-100">
+                        CONTACT PERSON: 
+                        <a href="https://wa.me/62895622759784" target="_blank" class="text-white hover:underline">WhatsApp: 0895622759784</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Utama -->
+            <div class="grid gap-4 max-w-md mx-auto">
+                <a href="#layanan" class="bg-[#0094FF] hover:bg-[#0084e9] text-white font-bold py-3 px-6 rounded-lg transition transform hover:scale-[1.02] shadow-lg">
+                    🛒 Start Buying
+                </a>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="https://wa.me/62895622759784" target="_blank" class="bg-[#22C55E] hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition shadow-md">
+                        💬 Tanya Admin Dulu
+                    </a>
+                    <a href="#format" class="bg-[#1E293B] hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-lg transition shadow-md border border-gray-600">
+                    📋 Cara Order
+                    </a>
+                </div>
+                <a href="https://whatsapp.com/channel/0029VbAVjDXHgZWVGTVHH30r" target="_blank" class="bg-gradient-to-r from-[#10B981] to-[#22C55E] hover:from-green-500 hover:to-green-600 text-white font-bold py-3 px-6 rounded-lg transition shadow-lg">
+                    📢 Lihat Testimoni Pelanggan
+                </a>
+            </div>
+
+            <!-- Badge Keunggulan -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 max-w-2xl mx-auto">
+                <div class="bg-[#1E293B]/70 py-2 px-3 rounded-lg border border-gray-700 text-sm font-medium flex items-center justify-center gap-2">
+                    <i class="fa fa-lock text-[#0094FF]"></i> Akun Aman
+                </div>
+                <div class="bg-[#1E293B]/70 py-2 px-3 rounded-lg border border-gray-700 text-sm font-medium flex items-center justify-center gap-2">
+                    <i class="fa fa-bolt text-[#22C55E]"></i> Fast & Instan
+                </div>
+                <div class="bg-[#1E293B]/70 py-2 px-3 rounded-lg border border-gray-700 text-sm font-medium flex items-center justify-center gap-2">
+                    <i class="fa fa-check-circle text-[#10B981]"></i> Trusted Seller
+                </div>
+                <div class="bg-[#1E293B]/70 py-2 px-3 rounded-lg border border-gray-700 text-sm font-medium flex items-center justify-center gap-2">
+                    <i class="fa fa-comments text-[#0094FF]"></i> Respon Cepat
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <main class="container mx-auto px-4 pb-20 max-w-4xl">
+        
+        <!-- DAFTAR LAYANAN -->
+        <section id="layanan" class="mb-12 scroll-mt-20">
+            <h3 class="text-2xl font-bold mb-6 text-center">📋 DAFTAR HARGA LAYANAN</h3>
+            
+            <!-- JOKI LEVEL -->
+            <div class="glass rounded-xl border border-blue-500/20 shadow-xl overflow-hidden mb-8">
+                <div class="bg-[#0094FF]/20 px-6 py-3 border-b border-blue-500/30">
+                    <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa fa-line-chart"></i> JOKI LEVEL
+                    </h4>
+                </div>
+                <div class="p-5 space-y-3">
+                    <div class="bg-blue-500/10 border border-blue-400/30 p-2 rounded-lg text-center text-blue-200 text-sm font-medium">
+                        ✅ MAU SAMPAI BERAPA LEVEL? BISA REQUEST SESUAI KEBUTUHANMU!
+                    </div>
+                    
+                    <div class="grid gap-2">
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition">
+                            <span>100 Lv (Sea 1)</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-[#22C55E]">4k</span>
+                                <button onclick="tambahKeKeranjang('Joki Level 100 Lv (Sea 1)', 4000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-3 py-1 rounded text-xs transition">+ Keranjang</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition">
+                            <span>100 Lv (Sea 2)</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-[#22C55E]">4k</span>
+                                <button onclick="tambahKeKeranjang('Joki Level 100 Lv (Sea 2)', 4000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-3 py-1 rounded text-xs transition">+ Keranjang</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition">
+                            <span>100 Lv (Sea 3)</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-[#22C55E]">4k</span>
+                                <button onclick="tambahKeKeranjang('Joki Level 100 Lv (Sea 3)', 4000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-3 py-1 rounded text-xs transition">+ Keranjang</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition border border-yellow-500/40">
+                            <span>✨ 100 Lv (Pilihan Khusus)</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-yellow-400">5k</span>
+                                <button onclick="tambahKeKeranjang('Joki Level 100 Lv (Pilihan Khusus)', 5000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-3 py-1 rounded text-xs transition">+ Keranjang</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition">
+                            <span>500 Lv</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-[#22C55E]">22k</span>
+                                <button onclick="tambahKeKeranjang('Joki Level 500 Lv', 22000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-3 py-1 rounded text-xs transition">+ Keranjang</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 hover:bg-white/10 transition">
+                            <span>1000 Lv</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-[#22C55E]">41k</span>
+                                <button onclick="tambahKeKeranjang('Joki Level 1000 Lv', 41000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-3 py-1 rounded text-xs transition">+ Keranjang</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOKI MASTERY -->
+            <div class="glass rounded-xl border border-blue-500/20 shadow-xl overflow-hidden mb-8">
+                <div class="bg-[#0094FF]/20 px-6 py-3 border-b border-blue-500/30">
+                    <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa fa-star"></i> JOKI MASTERY
+                    </h4>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div>
+                        <p class="font-semibold text-yellow-400 mb-2">🍈 BLOX FRUIT</p>
+                        <div class="ml-3 space-y-2">
+                            <p class="text-sm">Bisa pake M1</p>
+                            <div class="flex justify-between items-center p-2 rounded bg-white/5">
+                                <span>100 Mst</span>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-bold text-[#22C55E]">2k</span>
+                                    <button onclick="tambahKeKeranjang('Mastery Buah (Bisa M1) 100', 2000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-2 py-1 rounded text-xs">+</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded bg-white/5">
+                                <span>500 Mst</span>
+                                <div class="flex items-center gap-3">
+                                    <span class="font-bold text-[#22C55E]">9k</span>
+                                    <button onclick="tambahKeKeranjang('Mastery Buah (Bisa M1) 500', 9000)" class="bg-[#22C55E] hover:bg-green-600 text-white px-2 py-1 rounded text-xs">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KERANJANG BELANJA -->
+        <section id="keranjang" class="mb-12 scroll-mt-20">
+            <div class="glass rounded-xl border border-[#22C55E]/30 shadow-xl overflow-hidden">
+                <div class="bg-[#22C55E]/20 px-6 py-3 border-b border-[#22C55E]/30">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa fa-shopping-cart"></i> KERANJANG BELANJA
+                    </h3>
+                </div>
+                <div class="p-5">
+                    <div id="isiKeranjang" class="space-y-3 mb-5">
+                        <p class="text-gray-400 text-center">Keranjang masih kosong</p>
+                    </div>
+                    <div class="border-t border-white/20 pt-3 flex justify-between items-center text-lg font-bold">
+                        <span>Total:</span>
+                        <span id="totalHarga" class="text-[#22C55E]">Rp 0</span>
+                    </div>
+                    <button onclick="bukaFormatPesanan()" class="w-full mt-4 bg-[#22C55E] hover:bg-green-600 text-white py-2.5 rounded-lg font-bold transition">
+                        Lanjut Pesan 📝
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CEK PESANAN -->
+        <section id="cekpesanan" class="mb-12 scroll-mt-20">
+            <div class="glass rounded-xl border border-[#0094FF]/30 shadow-xl overflow-hidden">
+                <div class="bg-[#0094FF]/20 px-6 py-3 border-b border-[#0094FF]/30">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa fa-search"></i> CEK STATUS PESANAN
+                    </h3>
+                </div>
+                <div class="p-5 space-y-4">
+                    <input type="text" placeholder="Masukkan Nomor Pesanan / Username" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0094FF]">
+                    <button onclick="cekStatus()" class="w-full bg-[#0094FF] hover:bg-[#0084e9] text-white py-2.5 rounded-lg font-bold transition">
+                        CEK SEKARANG
+                    </button>
+                    <div id="hasilCek" class="mt-3 p-3 rounded-lg bg-white/5 hidden text-center">
+                        ⏳ Sedang Diproses
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMAT PESANAN -->
+        <section id="format" class="mb-12 scroll-mt-20">
+            <div class="glass rounded-xl border border-purple-500/30 shadow-xl overflow-hidden">
+                <div class="bg-purple-500/20 px-6 py-3 border-b border-purple-500/30">
+                    <h3 class="text-lg font-bold text-white text-center">📋 FORMAT JOKI BLOX FRUIT BY YAKKZZSTORE 📋</h3>
+                </div>
+                <div class="p-5 space-y-4">
+                    <p class="text-center text-gray-200 text-sm">TOLONG KIRIMKAN DATA AKUNNYA YA:</p>
+                    
+                    <div class="space-y-2 text-sm">
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 USERNAME : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 PASSWORD : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 NOTE / CATATAN TAMBAHAN : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 BACKUP CODE 1 : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 BACKUP CODE 2 : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 BACKUP CODE 3 : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 BACKUP CODE 4 : _________________________</div>
+                        <div class="p-2.5 rounded-lg bg-white/5">📌 BACKUP CODE 5 : _________________________</div>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200 font-semibold text-center text-sm mt-4">
+                        ⚠️ INGAT YA, DILARANG KERAS LOGIN / TABRAK AKUN SELAMA PROSES BERLANGSUNG<br>
+                        KALAU DITABRAK SENDIRI, LANGSUNG GW DONE-IN, NO DRAMA! 🚫😎
+                    </div>
+
+                    <a href="https://wa.me/62895622759784" target="_blank" class="block w-full bg-[#22C55E] hover:bg-green-600 text-white text-center py-2.5 rounded-lg font-bold transition mt-3">
+                        <i class="fa fa-whatsapp mr-2"></i> KIRIM KE WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEMBAYARAN -->
+        <section id="pembayaran" class="mb-12 scroll-mt-20">
+            <div class="glass rounded-xl border border-yellow-500/30 shadow-xl overflow-hidden">
+                <div class="bg-yellow-500/20 px-6 py-3 border-b border-yellow-500/30">
+                    <h3 class="text-lg font-bold text-white text-center">💳 CARA PEMBAYARAN</h3>
+                </div>
+                <div class="p-5 text-center">
+                    <p class="text-gray-200 mb-2">GOPAY - OVO - DANA - QRIS</p>
+                    <p class="text-lg font-bold text-white mb-4">0895622759784</p>
+                    
+                    <div class="max-w-[180px] mx-auto bg-white p-2 rounded-lg">
+                        <img src="https://i.ibb.co/9H7sYqG/qris-yakkzz.jpg" alt="QRIS YAKKZZOFC" class="w-full h-auto rounded">
+                        <p class="text-gray-800 font-semibold text-xs mt-1">YAKKZZOFC</p>
+                        <p class="text-[10px] text-gray-600">NMID: ID1025451602516</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        let keranjang = [];
+        let total = 0;
+
+        function tambahKeKeranjang(nama, harga) {
+            keranjang.push({nama, harga});
+            total += harga;
+            updateKeranjang();
+        }
+
+        function updateKeranjang() {
+            document.getElementById('jumlahKeranjang').innerText = keranjang.length;
+            document.getElementById('jumlahKeranjangHP').innerText = keranjang.length;
+            
+            const isi = document.getElementById('isiKeranjang');
+            if(keranjang.length === 0) {
+                isi.innerHTML = '<p class="text-gray-400 text-center">Keranjang masih kosong</p>';
+            } else {
+                isi.innerHTML = '';
+                keranjang.forEach((item, i) => {
+                    isi.innerHTML += `
+                    <div class="flex justify-between items-center p-2 rounded-lg bg-white/5 text-sm">
+                        <span>${i+1}. ${item.nama}</span>
+                        <span class="font-bold">Rp ${item.harga.toLocaleString('id-ID')}</span>
+                    </div>`;
+                });
+            }
+            document.getElementById('totalHarga').innerText = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        function bukaFormatPesanan() {
+            if(keranjang.length === 0) return alert('Keranjang kosong!');
+            window.location.href = '#format';
+        }
+
+        function cekStatus() {
+            document.getElementById('hasilCek').classList.remove('hidden');
+        }
+
+        // Toggle Menu HP
+        const menuToggle = document.getElementById('menuToggle');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuToggle.addEventListener('click', () => mobileMenu.classList.remove('-translate-x-full'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.add('-translate-x-full'));
+    </script>
+
+</body>
+</html>
